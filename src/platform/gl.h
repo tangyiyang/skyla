@@ -10,10 +10,7 @@
 #include "skyla_common.h"
 #include "platform.h"
 
-#if SKYLA_IS_IOS
-#include <OpenGLES/ES3/gl.h>
-#include <OpenGLES/ES3/glext.h>
-#elif SKYLA_IS_MAC
+#if SKYLA_IS_APPLE
 #include <angle_gl.h>
 #else
 #error "opengl not included."
