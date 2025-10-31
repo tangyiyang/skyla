@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		4337BC8D1F852453004CF11B /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4337BC8C1F852453004CF11B /* main.cpp */; };
-		4337BCD11F852B96004CF11B /* OpenGL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4337BCD01F852B96004CF11B /* OpenGL.framework */; };
 		4337BCD31F852BA7004CF11B /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4337BCD21F852BA7004CF11B /* CoreFoundation.framework */; };
 		4337BCD71F852BB6004CF11B /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4337BCD61F852BB6004CF11B /* CoreVideo.framework */; };
 		4337BCD91F852BBF004CF11B /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4337BCD81F852BBF004CF11B /* IOKit.framework */; };
@@ -19,6 +18,10 @@
 		4D156F3720B4E417001AA65C /* example_project in Copy Files (3 items) */ = {isa = PBXBuildFile; fileRef = 4D156F3620B4E412001AA65C /* example_project */; };
 		4D8A3BF920A6B08A00E87FC7 /* libskyla-mac.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D8A3BF220A6AF1000E87FC7 /* libskyla-mac.a */; };
 		4DB22E0B1FDEF8F9004B4747 /* lua-src in Copy Files (3 items) */ = {isa = PBXBuildFile; fileRef = 4DB22E0A1FDEF8F8004B4747 /* lua-src */; };
+		8442DAE52EB5235D00B70373 /* libEGL.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 8442DAE22EB5235D00B70373 /* libEGL.dylib */; };
+		8442DAE62EB5235D00B70373 /* libEGL.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = 8442DAE22EB5235D00B70373 /* libEGL.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		8442DAE72EB5235D00B70373 /* libGLESv2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 8442DAE42EB5235D00B70373 /* libGLESv2.dylib */; };
+		8442DAE82EB5235D00B70373 /* libGLESv2.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = 8442DAE42EB5235D00B70373 /* libGLESv2.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -59,6 +62,18 @@
 			name = "Copy Files (3 items)";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8442DAE92EB5235D00B70373 /* Embed Libraries */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				8442DAE62EB5235D00B70373 /* libEGL.dylib in Embed Libraries */,
+				8442DAE82EB5235D00B70373 /* libGLESv2.dylib in Embed Libraries */,
+			);
+			name = "Embed Libraries";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -81,6 +96,8 @@
 		4D156F3620B4E412001AA65C /* example_project */ = {isa = PBXFileReference; lastKnownFileType = folder; name = example_project; path = ../../../tools/example_project; sourceTree = "<group>"; };
 		4D8A3BEA20A6AF1000E87FC7 /* skyla.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = skyla.xcodeproj; path = ../../../src/skyla.xcodeproj; sourceTree = "<group>"; };
 		4DB22E0A1FDEF8F8004B4747 /* lua-src */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "lua-src"; path = "../../../lua-src"; sourceTree = "<group>"; };
+		8442DAE22EB5235D00B70373 /* libEGL.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libEGL.dylib; path = ../../../libs/angle/mac/libEGL.dylib; sourceTree = "<group>"; };
+		8442DAE42EB5235D00B70373 /* libGLESv2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libGLESv2.dylib; path = ../../../libs/angle/mac/libGLESv2.dylib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -93,7 +110,8 @@
 				4337BCD31F852BA7004CF11B /* CoreFoundation.framework in Frameworks */,
 				4337BCD91F852BBF004CF11B /* IOKit.framework in Frameworks */,
 				4337BCD71F852BB6004CF11B /* CoreVideo.framework in Frameworks */,
-				4337BCD11F852B96004CF11B /* OpenGL.framework in Frameworks */,
+				8442DAE52EB5235D00B70373 /* libEGL.dylib in Frameworks */,
+				8442DAE72EB5235D00B70373 /* libGLESv2.dylib in Frameworks */,
 				4337BCFE1F8610F2004CF11B /* GLUT.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -135,6 +153,8 @@
 		4337BC9B1F85248D004CF11B /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				8442DAE22EB5235D00B70373 /* libEGL.dylib */,
+				8442DAE42EB5235D00B70373 /* libGLESv2.dylib */,
 				4337BCFD1F8610F2004CF11B /* GLUT.framework */,
 				4337BCDC1F852BF8004CF11B /* AppKit.framework */,
 				4337BCDA1F852BD8004CF11B /* CoreMedia.framework */,
@@ -220,6 +240,7 @@
 				4337BC861F852453004CF11B /* Frameworks */,
 				4D67825B1FA59B7A007D461F /* Run Script */,
 				4337BC871F852453004CF11B /* Copy Files (3 items) */,
+				8442DAE92EB5235D00B70373 /* Embed Libraries */,
 			);
 			buildRules = (
 			);
@@ -443,13 +464,21 @@
 					"$(SRCROOT)/hello-world-mac/deps",
 					"$(SRCROOT)/../../../libs/glfw/include",
 					"$(SRCROOT)/../../../libs/spine-c/include",
+					"$(SRCROOT)/../../../libs/angle/mac/include",
 					"$(SRCROOT)/../../../src",
 					"$(SRCROOT)/../csrc",
 					"$(SRCROOT)/../../../lua-libs/lua-5.3.4",
 					"$(SRCROOT)/../../../lua-libs/lua-cjson",
 				);
-				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/../../../libs/glfw/lib";
-				OTHER_LDFLAGS = "-lglfw3";
+				LIBRARY_SEARCH_PATHS = (
+					"$(SRCROOT)/../../../libs/glfw/lib",
+					"$(SRCROOT)/../../../libs/angle/mac",
+				);
+				OTHER_LDFLAGS = (
+					"-lglfw3",
+					"-lGLESv2",
+					"-lEGL",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 			};
@@ -469,13 +498,21 @@
 					"$(SRCROOT)/hello-world-mac/deps",
 					"$(SRCROOT)/../../../libs/glfw/include",
 					"$(SRCROOT)/../../../libs/spine-c/include",
+					"$(SRCROOT)/../../../libs/angle/mac/include",
 					"$(SRCROOT)/../../../src",
 					"$(SRCROOT)/../csrc",
 					"$(SRCROOT)/../../../lua-libs/lua-5.3.4",
 					"$(SRCROOT)/../../../lua-libs/lua-cjson",
 				);
-				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/../../../libs/glfw/lib";
-				OTHER_LDFLAGS = "-lglfw3";
+				LIBRARY_SEARCH_PATHS = (
+					"$(SRCROOT)/../../../libs/glfw/lib",
+					"$(SRCROOT)/../../../libs/angle/mac",
+				);
+				OTHER_LDFLAGS = (
+					"-lglfw3",
+					"-lGLESv2",
+					"-lEGL",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 			};

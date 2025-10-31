@@ -14,7 +14,7 @@
 #include <OpenGLES/ES3/gl.h>
 #include <OpenGLES/ES3/glext.h>
 #elif SKYLA_IS_MAC
-#include <OpenGL/gl3.h>
+#include <angle_gl.h>
 #else
 #error "opengl not included."
 #endif

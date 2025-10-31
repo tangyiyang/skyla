@@ -1425,6 +1425,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/",
 					"$(SRCROOT)/../libs/spine-c/include",
+					"$(SRCROOT)/../libs/angle/mac/include",
 				);
 				ONLY_ACTIVE_ARCH = YES;
 			};
@@ -1465,6 +1466,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/",
 					"$(SRCROOT)/../libs/spine-c/include",
+					"$(SRCROOT)/../libs/angle/mac/include",
 				);
 			};
 			name = Release;
@@ -1643,9 +1645,18 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = "$(inherited)";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../libs/angle/mac",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.12;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"$(SRCROOT)/../libs/angle/mac/libEGL.dylib",
+					"$(SRCROOT)/../libs/angle/mac/libGLESv2.dylib",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 			};
@@ -1699,8 +1710,17 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = "$(inherited)";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../libs/angle/mac",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.12;
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"$(SRCROOT)/../libs/angle/mac/libEGL.dylib",
+					"$(SRCROOT)/../libs/angle/mac/libGLESv2.dylib",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 			};
