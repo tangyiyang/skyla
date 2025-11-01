@@ -23,7 +23,8 @@ local function spawn(self, spawn_count, container)
 end
 
 function sprite_test_layer:ctor()
-    local visible_rect = require("skyla.context"):get_visible_rect()
+    local context = require("skyla.context")
+    local visible_rect = context:get_visible_rect()
     self:set_anchor(0, 0)
     self:set_size(visible_rect.width, visible_rect.height)
 
@@ -70,7 +71,7 @@ function sprite_test_layer:ctor()
                 local now = os.time()
                 local spawn_count = 2 ^ (now - begin_time_stamp)
                 local s = spawn(self, spawn_count, sprites)
-                counter_label:set_text(string.format("count: %d", #sprites))
+                counter_label:set_text(string.format("count: %d, fps: %.2f", #sprites, context:get_fps()))
             end
         end
 

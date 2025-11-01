@@ -32,6 +32,15 @@ static int lskyla_context_get_visible_rect(lua_State* L)
     return 1;
 }
 
+// fps
+static int lskyla_context_get_fps(lua_State* L)
+{
+    context* C = context::C();
+    float fps = C->get_fps();
+    lua_pushnumber(L, fps);
+    return 1;
+}
+
 int luaopen_skyla_context(lua_State* L)
 {
 #ifdef luaL_checkversion
@@ -41,6 +50,7 @@ int luaopen_skyla_context(lua_State* L)
     luaL_Reg lib[] = {
         { "get_root",         lskyla_context_get_root },
         { "get_visible_rect", lskyla_context_get_visible_rect },
+        { "get_fps",          lskyla_context_get_fps },
         { NULL, NULL },
     };
 
