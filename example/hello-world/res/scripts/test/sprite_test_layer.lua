@@ -42,7 +42,7 @@ function sprite_test_layer:ctor()
         "fonts/animated_32_ffffff.fnt"
     )
 
-    counter_label:set_pos(visible_rect.width - 20, visible_rect.height)
+    counter_label:set_pos(visible_rect.width * 0.5 + 400, visible_rect.height)
     counter_label:set_anchor(1, 1)
 
     self:add_child(counter_label, 1)
