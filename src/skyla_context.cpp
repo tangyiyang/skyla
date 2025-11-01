@@ -5,6 +5,11 @@ NS_SKYLA
 
 context* context::_global_context = nullptr;
 
+context::context(app_protocol* protocol/* = nullptr */) : _app(protocol)
+{
+    _fps_calculator = new FPSCalculator(0.1f);
+}
+
 void context::init(int opengles_version, float window_width, float window_height)
 {
     _global_context = this;
@@ -19,6 +24,16 @@ void context::init(int opengles_version, float window_width, float window_height
     if (_app) {
         _app->on_init(this);
     }
+}
+
+float context::get_fps() const
+{
+    return _fps_calculator->get_fps();
+}
+
+float context::get_instant_fps() const
+{
+    return _fps_calculator->get_instant_fps();
 }
 
 void context::update_resolution_settings(float window_width, float window_height)
@@ -103,7 +118,7 @@ void context::update(float dt)
         }
         _marked_release_nodes.clear();
     }
-
+    _fps_calculator->update(dt);
     if (_app) {
         _app->on_after_update(dt);
     }
@@ -158,6 +173,7 @@ void context::shutdown()
     delete _profiler;
     delete _timer_mgr;
     delete _action_mgr;
+    delete _fps_calculator;
 
 #if (SKYLA_ENABLE_LUA == 1)
     delete _lua_context;

@@ -55,28 +55,30 @@ static void key_callback(GLFWwindow* window, int key, int scancode, int action, 
     }
 }
 
-static bool pressing = false;
+struct AppState {
+    bool pressing = false;
+    double last_cursor_x = 0.0;
+    double last_cursor_y = 0.0; // screen pos, left top
+};
+static AppState app_state;
 
 static void cursor_pos_callback(GLFWwindow* window, double x, double y)
 {
     int state = glfwGetMouseButton(window, GLFW_MOUSE_BUTTON_LEFT);
-    if (state == GLFW_PRESS && !pressing) {
-        pressing = true;
+    if (state == GLFW_PRESS && !app_state.pressing) {
+        app_state.pressing = true;
         return;
-    } else if (state == GLFW_RELEASE && pressing) {
-        pressing = false;
+    } else if (state == GLFW_RELEASE && app_state.pressing) {
+        app_state.pressing = false;
         return;
     }
 
+    app_state.last_cursor_x = x;
+    app_state.last_cursor_y = y;
     skyla::context* C = skyla::context::C();
-    if (pressing) {
+    if (app_state.pressing) {
         C->on_touch_moved(x, y);
     }
-
-    static char title[256] = "";
-    snprintf(title, 256, "[%s] [%d, %d]",
-             C->_app->_app_name.c_str(), (int)x, (int)(C->_window_size.height - y));
-    glfwSetWindowTitle(window, title);
 }
 
 static void mouse_button_callback(GLFWwindow* window, int button, int action, int modifier)
@@ -85,10 +87,10 @@ static void mouse_button_callback(GLFWwindow* window, int button, int action, in
     double x, y;
     glfwGetCursorPos(window, &x, &y);
     if (action == GLFW_RELEASE) {
-        pressing = false;
+        app_state.pressing = false;
         C->on_touch_ended(x, y);
     } else if (action == GLFW_PRESS) {
-        pressing = true;
+        app_state.pressing = true;
         C->on_touch_begin(x, y);
     }
 }
@@ -132,6 +134,7 @@ int main(int argc, char** argv)
     glfwSetKeyCallback(window, key_callback);
     glfwSetCursorPosCallback(window, cursor_pos_callback);
     glfwSetMouseButtonCallback(window, mouse_button_callback);
+    glfwGetCursorPos(window, &app_state.last_cursor_x, &app_state.last_cursor_y);
 
     // Set initial aspect ratio
     glfwGetFramebufferSize(window, &width, &height);
@@ -151,6 +154,15 @@ int main(int argc, char** argv)
 
             ctx->update(dt);
             ctx->draw();
+
+            float fps = ctx->get_fps();
+            if (fps > 0.0f) {
+                static char title[256];
+                glfwGetWindowSize(window, &win_width, &win_height);
+                int gl_cursor_y = win_height - app_state.last_cursor_y;
+                snprintf(title, sizeof(title), "%s | [%d,%d], %.1f FPS", ctx->_app->_app_name.c_str(), (int)app_state.last_cursor_x, gl_cursor_y, fps);
+                glfwSetWindowTitle(window, title);
+            }
 
             last = now;
 
