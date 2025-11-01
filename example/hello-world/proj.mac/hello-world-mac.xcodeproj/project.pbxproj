@@ -18,10 +18,8 @@
 		4D156F3720B4E417001AA65C /* example_project in Copy Files (3 items) */ = {isa = PBXBuildFile; fileRef = 4D156F3620B4E412001AA65C /* example_project */; };
 		4D8A3BF920A6B08A00E87FC7 /* libskyla-mac.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D8A3BF220A6AF1000E87FC7 /* libskyla-mac.a */; };
 		4DB22E0B1FDEF8F9004B4747 /* lua-src in Copy Files (3 items) */ = {isa = PBXBuildFile; fileRef = 4DB22E0A1FDEF8F8004B4747 /* lua-src */; };
-		8442DAE52EB5235D00B70373 /* libEGL.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 8442DAE22EB5235D00B70373 /* libEGL.dylib */; };
-		8442DAE62EB5235D00B70373 /* libEGL.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = 8442DAE22EB5235D00B70373 /* libEGL.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		8442DAE72EB5235D00B70373 /* libGLESv2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 8442DAE42EB5235D00B70373 /* libGLESv2.dylib */; };
-		8442DAE82EB5235D00B70373 /* libGLESv2.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = 8442DAE42EB5235D00B70373 /* libGLESv2.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		8442DB482EB5C11B00B70373 /* libEGL.dylib in Copy Files (3 items) */ = {isa = PBXBuildFile; fileRef = 8442DAE22EB5235D00B70373 /* libEGL.dylib */; };
+		8442DB492EB5C11B00B70373 /* libGLESv2.dylib in Copy Files (3 items) */ = {isa = PBXBuildFile; fileRef = 8442DAE42EB5235D00B70373 /* libGLESv2.dylib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,23 +53,13 @@
 			dstPath = .;
 			dstSubfolderSpec = 16;
 			files = (
+				8442DB482EB5C11B00B70373 /* libEGL.dylib in Copy Files (3 items) */,
+				8442DB492EB5C11B00B70373 /* libGLESv2.dylib in Copy Files (3 items) */,
 				4D156F3720B4E417001AA65C /* example_project in Copy Files (3 items) */,
 				4DB22E0B1FDEF8F9004B4747 /* lua-src in Copy Files (3 items) */,
 				4337BCFC1F8544CD004CF11B /* res in Copy Files (3 items) */,
 			);
 			name = "Copy Files (3 items)";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8442DAE92EB5235D00B70373 /* Embed Libraries */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				8442DAE62EB5235D00B70373 /* libEGL.dylib in Embed Libraries */,
-				8442DAE82EB5235D00B70373 /* libGLESv2.dylib in Embed Libraries */,
-			);
-			name = "Embed Libraries";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -110,8 +98,6 @@
 				4337BCD31F852BA7004CF11B /* CoreFoundation.framework in Frameworks */,
 				4337BCD91F852BBF004CF11B /* IOKit.framework in Frameworks */,
 				4337BCD71F852BB6004CF11B /* CoreVideo.framework in Frameworks */,
-				8442DAE52EB5235D00B70373 /* libEGL.dylib in Frameworks */,
-				8442DAE72EB5235D00B70373 /* libGLESv2.dylib in Frameworks */,
 				4337BCFE1F8610F2004CF11B /* GLUT.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -240,7 +226,6 @@
 				4337BC861F852453004CF11B /* Frameworks */,
 				4D67825B1FA59B7A007D461F /* Run Script */,
 				4337BC871F852453004CF11B /* Copy Files (3 items) */,
-				8442DAE92EB5235D00B70373 /* Embed Libraries */,
 			);
 			buildRules = (
 			);
@@ -320,7 +305,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "";
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -474,10 +459,11 @@
 					"$(SRCROOT)/../../../libs/glfw/lib",
 					"$(SRCROOT)/../../../libs/angle/mac",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				OTHER_LDFLAGS = (
 					"-lglfw3",
-					"-lGLESv2",
 					"-lEGL",
+					"-lGLESv2",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -508,10 +494,11 @@
 					"$(SRCROOT)/../../../libs/glfw/lib",
 					"$(SRCROOT)/../../../libs/angle/mac",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				OTHER_LDFLAGS = (
 					"-lglfw3",
-					"-lGLESv2",
 					"-lEGL",
+					"-lGLESv2",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
