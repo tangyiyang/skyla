@@ -22,6 +22,16 @@ local function spawn(self, spawn_count, container)
     end
 end
 
+local function despawn(self, remove_count, container)
+    local n = math.min(remove_count, #container)
+    for i = 1, n do
+        local s = table.remove(container)  -- remove last one
+        if s and s.remove_from_parent then
+            s:remove_from_parent()
+        end
+    end
+end
+
 function sprite_test_layer:ctor()
     local context = require("skyla.context")
     local visible_rect = context:get_visible_rect()
@@ -52,9 +62,11 @@ function sprite_test_layer:ctor()
     local sprites = {}
     local w, h = visible_rect.width, visible_rect.height
 
+    local last_touch_x = 0
     self:on_touch(function (_, phase, x, y)
         if phase == TOUCH_BEGAN then
             begin_time_stamp = os.time()
+            last_touch_x = x
         elseif phase == TOUCH_ENDED then
             begin_time_stamp = nil
         end
@@ -70,7 +82,11 @@ function sprite_test_layer:ctor()
             if mode == "click" then
                 local now = os.time()
                 local spawn_count = 2 ^ (now - begin_time_stamp)
-                local s = spawn(self, spawn_count, sprites)
+                if (last_touch_x < w / 2) then
+                    despawn(self, spawn_count, sprites)
+                else
+                    spawn(self, spawn_count, sprites)
+                end
                 counter_label:set_text(string.format("count: %d, fps: %.2f", #sprites, context:get_fps()))
             end
         end
