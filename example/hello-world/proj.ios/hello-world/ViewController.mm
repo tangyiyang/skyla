@@ -59,6 +59,18 @@ using namespace skyla;
 
     NSLog(@"layer %@", self.view.layer);
     
+    NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(pauseRendering) name:UIApplicationWillResignActiveNotification object:nil];
+    [nc addObserver:self selector:@selector(pauseRendering) name:UIApplicationDidEnterBackgroundNotification object:nil];
+    [nc addObserver:self selector:@selector(resumeRendering) name:UIApplicationWillEnterForegroundNotification object:nil];
+    [nc addObserver:self selector:@selector(resumeRendering) name:UIApplicationDidBecomeActiveNotification object:nil];
+
+    // iOS 13+
+//    [nc addObserver:self selector:@selector(pauseRendering) name:UISceneWillDeactivateNotification object:nil];
+//    [nc addObserver:self selector:@selector(pauseRendering) name:UISceneDidEnterBackgroundNotification object:nil];
+//    [nc addObserver:self selector:@selector(resumeRendering) name:UISceneWillEnterForegroundNotification object:nil];
+//    [nc addObserver:self selector:@selector(resumeRendering) name:UISceneDidActivateNotification object:nil];
+
     _eglDisplay = EGL_NO_DISPLAY;
     _eglContext = EGL_NO_CONTEXT;
     _eglSurface = EGL_NO_SURFACE;
@@ -101,6 +113,7 @@ using namespace skyla;
 
 - (void)dealloc
 {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
     [self stopDisplayLink];
 
     if (self.game_context) {
