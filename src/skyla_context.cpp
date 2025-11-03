@@ -137,7 +137,6 @@ void context::update(float dt)
 
 void context::draw()
 {
-    auto start = std::chrono::high_resolution_clock::now();
     _draw_time_counter.reset();
     _render_state->clear();
 
