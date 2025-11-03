@@ -51,15 +51,35 @@ void touch_handler::handle_touch_event(touch_event* event)
 
 void touch_handler::send_touch_events(touch_event* event)
 {
-    std::vector<node*>::reverse_iterator it = _touchable_nodes.rbegin();
-    for (; it != _touchable_nodes.rend(); ++it) {
-        node* n = *it;
-        if (n->is_touch_enabled()) {
+    _dispatching = true;
+
+    // remove nodes during callbacks
+    int i = static_cast<int>(_touchable_nodes.size()) - 1;
+    while (i >= 0) {
+        if (i >= static_cast<int>(_touchable_nodes.size())) {
+            i = static_cast<int>(_touchable_nodes.size()) - 1;
+            continue;
+        }
+
+        node* n = _touchable_nodes[i];
+        if (n && n->is_touch_enabled()) {
             n->on_touch(event);
             if (n->is_swallow_touches()) {
                 break;
             }
         }
+        --i;
+    }
+
+    _dispatching = false;
+
+    // delayed removal of nodes during dispatching
+    if (!_pending_remove_nodes.empty()) {
+        for (node* r : _pending_remove_nodes) {
+            auto it = std::remove(_touchable_nodes.begin(), _touchable_nodes.end(), r);
+            _touchable_nodes.erase(it, _touchable_nodes.end());
+        }
+        _pending_remove_nodes.clear();
     }
 }
 

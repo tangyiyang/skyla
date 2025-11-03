@@ -174,12 +174,14 @@ void node::remove_all_children()
 
 void node::on_detach()
 {
+    context::C()->_touch_handler->remove_touch_node(this);
     this->stop_all_actions();
 }
 
 void node::remove_from_parent()
 {
     SKYLA_ASSERT(_parent != nullptr);
+    context::C()->_touch_handler->remove_touch_node(this);
     _parent->remove_child(this);
 }
 

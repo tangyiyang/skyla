@@ -49,6 +49,11 @@ public:
         _touchable_nodes.push_back(n);
     }
 
+    void remove_touch_node(node* n)
+    {
+        _touchable_nodes.erase(std::remove(_touchable_nodes.begin(), _touchable_nodes.end(), n), _touchable_nodes.end());
+    }
+
     // for internal editor usage, user shouldn't call this function in any case.
     const std::vector<node*> touch_event_test(touch_event* event);
 
@@ -60,6 +65,9 @@ private:
 
 private:
     static uint64_t _touch_id_counter;
+
+    bool _dispatching = false;
+    std::vector<node*> _pending_remove_nodes;
 };
 
 NS_SKYLA_END
