@@ -63,4 +63,21 @@ void timer_mgr::add(timer* t)
     _timers.push(t);
 }
 
+// time_ms_counter
+
+time_ms_counter::time_ms_counter()
+{
+    reset();
+}
+void time_ms_counter::reset()
+{
+    _start_time = std::chrono::high_resolution_clock::now();
+}
+uint64_t time_ms_counter::elapsed_ms()
+{
+    auto now = std::chrono::high_resolution_clock::now();
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now - _start_time).count();
+    return ms;
+}
+
 NS_SKYLA_END

@@ -1,6 +1,8 @@
 #include "skyla_context.h"
 #include "core/util.h"
 
+#include <chrono>
+
 NS_SKYLA
 
 context* context::_global_context = nullptr;
@@ -65,6 +67,11 @@ void context::update_resolution_settings(float window_width, float window_height
     LOGD("** visible size = {%.2f, %.2f}", _visible_rect.size.width, _visible_rect.size.height);
 }
 
+void context::add_draw_call(uint32_t count /*= 1*/)
+{
+    _draw_call += count;
+}
+
 void context::init_fundamental_components(const size& logic_size)
 {
     _texture_cache = new texture_cache();
@@ -99,6 +106,8 @@ void context::init_fundamental_components(const size& logic_size)
 
 void context::update(float dt)
 {
+    _update_time_counter.reset();
+
     if (_app) {
         _app->on_begin_update(dt);
     }
@@ -122,15 +131,22 @@ void context::update(float dt)
     if (_app) {
         _app->on_after_update(dt);
     }
+
+    _update_time_ms = _update_time_counter.elapsed_ms();
 }
 
 void context::draw()
 {
+    auto start = std::chrono::high_resolution_clock::now();
+    _draw_time_counter.reset();
     _render_state->clear();
 
+    _draw_call = 0;
     _root->draw(_render_state);
 
     _render_state->flush();
+
+    _draw_time_ms = _draw_time_counter.elapsed_ms();
 }
 
 void context::pause()

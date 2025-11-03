@@ -154,6 +154,8 @@ void quad_renderer::flush()
     glBindVertexArray(_vao);
     glDrawElements(GL_TRIANGLES, _num_indexes, GL_UNSIGNED_SHORT, 0);
 
+    context::C()->add_draw_call();
+    
     _program->unuse();
     _texture->unbind();
     glBindVertexArray(0);

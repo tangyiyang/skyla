@@ -95,6 +95,7 @@ public:
 
     void update_resolution_settings(float window_width, float window_height);
 
+    void add_draw_call(uint32_t count = 1);
 private:
     void init_fundamental_components(const size& logic_size);
 
@@ -126,7 +127,12 @@ public:
     vec2                    _scale_factor;
     RESOLUTION_COMPAT_TYPE  _resolution_compat_type;
     float                   _content_scale_factor; // on retina screen, this may be 2 or 3.
-    FPSCalculator* _fps_calculator;
+    FPSCalculator           *_fps_calculator;
+    uint32_t                _draw_call = 0;
+    uint64_t                _draw_time_ms = 0;
+    uint64_t                _update_time_ms = 0;
+    time_ms_counter         _draw_time_counter;
+    time_ms_counter         _update_time_counter;
 
     /* Object lifecycle management */
     std::vector<node*>      _marked_release_nodes;

@@ -41,6 +41,31 @@ static int lskyla_context_get_fps(lua_State* L)
     return 1;
 }
 
+// DC
+static int lskyla_context_get_draw_call(lua_State* L)
+{
+    context* C = context::C();
+    uint32_t dc = C->_draw_call;
+    lua_pushinteger(L, dc);
+    return 1;
+}
+
+static int lskyla_context_get_draw_time(lua_State* L)
+{
+    context* C = context::C();
+    uint64_t dt = C->_draw_time_ms;
+    lua_pushinteger(L, dt);
+    return 1;
+}
+
+static int lskyla_context_get_update_time(lua_State* L)
+{
+    context* C = context::C();
+    uint64_t ut = C->_update_time_ms;
+    lua_pushinteger(L, ut);
+    return 1;
+}
+
 int luaopen_skyla_context(lua_State* L)
 {
 #ifdef luaL_checkversion
@@ -51,6 +76,9 @@ int luaopen_skyla_context(lua_State* L)
         { "get_root",         lskyla_context_get_root },
         { "get_visible_rect", lskyla_context_get_visible_rect },
         { "get_fps",          lskyla_context_get_fps },
+        { "get_draw_call",    lskyla_context_get_draw_call },
+        { "get_draw_time",    lskyla_context_get_draw_time },
+        { "get_update_time",  lskyla_context_get_update_time },
         { NULL, NULL },
     };
 

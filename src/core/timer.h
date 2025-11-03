@@ -48,6 +48,14 @@ private:
     float       _time_elapsed;
 };
 
+class time_ms_counter {
+public:
+    time_ms_counter();
+    void reset();
+    uint64_t elapsed_ms();
+private:
+    std::chrono::high_resolution_clock::time_point _start_time;
+};
 
 NS_SKYLA_END
 
