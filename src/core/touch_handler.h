@@ -23,7 +23,7 @@ struct touch_event {
         TOUCH_BEGIN = 0,
         TOUCH_MOVED,
         TOUCH_ENDED,
-        TOUCH_CANCL,
+        TOUCH_CANCEL,
     };
 
 public:

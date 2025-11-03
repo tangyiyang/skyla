@@ -60,7 +60,7 @@ public:
     void on_touch_begin(float x, float y);
     void on_touch_moved(float x, float y);
     void on_touch_ended(float x, float y);
-    void on_touch_cancl(float x, float y);
+    void on_touch_cancel(float x, float y);
 
     void set_logic_size(float width, float height);
     void set_content_scale_factor(float factor);

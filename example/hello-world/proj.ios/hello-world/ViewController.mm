@@ -397,7 +397,7 @@ using namespace skyla;
     CGFloat scale = self.view.contentScaleFactor;
     UITouch* touch = [touches anyObject];
     CGPoint location = [touch locationInView:self.view];
-    self.game_context->on_touch_cancl(location.x * scale, location.y * scale);
+    self.game_context->on_touch_cancel(location.x * scale, location.y * scale);
 }
 
 @end

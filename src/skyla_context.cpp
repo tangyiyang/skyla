@@ -240,12 +240,12 @@ void context::on_touch_ended(float x, float y)
     _touch_handler->handle_touch_event(&e);
 }
 
-void context::on_touch_cancl(float x, float y)
+void context::on_touch_cancel(float x, float y)
 {
     touch_event e = {
         touch_handler::touch_id(),
         x, _window_size.height - y,
-        touch_event::TOUCH_CANCL
+        touch_event::TOUCH_CANCEL
     };
 #ifdef SKYLA_TOUCH_LOG
     LOGD("context:: touch cancel, x, y = %.2f, %.2f", x, y);

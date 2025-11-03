@@ -40,7 +40,7 @@ void touch_handler::handle_touch_event(touch_event* event)
             break;
         }
         case touch_event::TOUCH_ENDED:
-        case touch_event::TOUCH_CANCL:
+        case touch_event::TOUCH_CANCEL:
         {
             this->send_touch_events(event);
             _touchable_nodes.clear();
