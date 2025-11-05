@@ -1,9 +1,16 @@
 #include "skyla_context.h"
 #include "core/util.h"
 
+#include <chrono>
+
 NS_SKYLA
 
 context* context::_global_context = nullptr;
+
+context::context(app_protocol* protocol/* = nullptr */) : _app(protocol)
+{
+    _fps_calculator = new FPSCalculator(0.1f);
+}
 
 void context::init(int opengles_version, float window_width, float window_height)
 {
@@ -19,6 +26,16 @@ void context::init(int opengles_version, float window_width, float window_height
     if (_app) {
         _app->on_init(this);
     }
+}
+
+float context::get_fps() const
+{
+    return _fps_calculator->get_fps();
+}
+
+float context::get_instant_fps() const
+{
+    return _fps_calculator->get_instant_fps();
 }
 
 void context::update_resolution_settings(float window_width, float window_height)
@@ -48,6 +65,11 @@ void context::update_resolution_settings(float window_width, float window_height
     LOGD("** logic_size size = {%.2f, %.2f}", _logic_size.width, _logic_size.height);
     LOGD("** visible origin = {%.2f, %.2f}", _visible_rect.origin.x, _visible_rect.origin.y);
     LOGD("** visible size = {%.2f, %.2f}", _visible_rect.size.width, _visible_rect.size.height);
+}
+
+void context::add_draw_call(uint32_t count /*= 1*/)
+{
+    _draw_call += count;
 }
 
 void context::init_fundamental_components(const size& logic_size)
@@ -84,6 +106,8 @@ void context::init_fundamental_components(const size& logic_size)
 
 void context::update(float dt)
 {
+    _update_time_counter.reset();
+
     if (_app) {
         _app->on_begin_update(dt);
     }
@@ -103,19 +127,25 @@ void context::update(float dt)
         }
         _marked_release_nodes.clear();
     }
-
+    _fps_calculator->update(dt);
     if (_app) {
         _app->on_after_update(dt);
     }
+
+    _update_time_ms = _update_time_counter.elapsed_ms();
 }
 
 void context::draw()
 {
+    _draw_time_counter.reset();
     _render_state->clear();
 
+    _draw_call = 0;
     _root->draw(_render_state);
 
     _render_state->flush();
+
+    _draw_time_ms = _draw_time_counter.elapsed_ms();
 }
 
 void context::pause()
@@ -158,6 +188,7 @@ void context::shutdown()
     delete _profiler;
     delete _timer_mgr;
     delete _action_mgr;
+    delete _fps_calculator;
 
 #if (SKYLA_ENABLE_LUA == 1)
     delete _lua_context;
@@ -209,12 +240,12 @@ void context::on_touch_ended(float x, float y)
     _touch_handler->handle_touch_event(&e);
 }
 
-void context::on_touch_cancl(float x, float y)
+void context::on_touch_cancel(float x, float y)
 {
     touch_event e = {
         touch_handler::touch_id(),
         x, _window_size.height - y,
-        touch_event::TOUCH_CANCL
+        touch_event::TOUCH_CANCEL
     };
 #ifdef SKYLA_TOUCH_LOG
     LOGD("context:: touch cancel, x, y = %.2f, %.2f", x, y);

@@ -30,8 +30,12 @@ void node::init()
 
 bool node::update(float dt)
 {
-    this->sort();
-    this->update_srt();
+    if (_dirty_flags & DIRTY_SRT) {
+        this->sort();
+        this->update_srt();
+        _dirty_flags &= ~DIRTY_SRT;
+    }
+
     if (_update_callback) {
         _update_callback(this, dt);
     }
@@ -40,7 +44,7 @@ bool node::update(float dt)
         if ((*it)->update(dt)) {
             (*it)->on_detach();
             delete *it;
-            _children.erase(it);
+            it = _children.erase(it);
         } else {
             ++it;
         }
@@ -174,12 +178,14 @@ void node::remove_all_children()
 
 void node::on_detach()
 {
+    context::C()->_touch_handler->remove_touch_node(this);
     this->stop_all_actions();
 }
 
 void node::remove_from_parent()
 {
     SKYLA_ASSERT(_parent != nullptr);
+    context::C()->_touch_handler->remove_touch_node(this);
     _parent->remove_child(this);
 }
 

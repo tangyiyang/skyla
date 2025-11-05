@@ -3,46 +3,50 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		431057982084C312000ED7EE /* libseal2d.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4337BC7B1F8521EE004CF11B /* libseal2d.a */; };
+		431057982084C312000ED7EE /* libskyla.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4337BC7B1F8521EE004CF11B /* libskyla.a */; };
 		432456721F775B8E00BD0C04 /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6A7F0921F656FD700E1CE26 /* OpenGLES.framework */; };
 		432456771F7762E400BD0C04 /* s2d_test_common.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 432456751F7762E400BD0C04 /* s2d_test_common.cpp */; };
-		4337BC7C1F8521F9004CF11B /* libseal2d.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4337BC7B1F8521EE004CF11B /* libseal2d.a */; };
+		4337BC7C1F8521F9004CF11B /* libskyla.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4337BC7B1F8521EE004CF11B /* libskyla.a */; };
 		4337BD091F861CA4004CF11B /* entry.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4337BD071F861C5B004CF11B /* entry.cpp */; };
 		4337BD0A1F861CA5004CF11B /* entry.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4337BD071F861C5B004CF11B /* entry.cpp */; };
 		43CB96A51F76B3FE00E6CF36 /* s2d_node_test.mm in Sources */ = {isa = PBXBuildFile; fileRef = 43CB96A41F76B3FE00E6CF36 /* s2d_node_test.mm */; };
 		43CB96A81F76B66000E6CF36 /* s2d_node_test_case.mm in Sources */ = {isa = PBXBuildFile; fileRef = 43CB96A61F76B66000E6CF36 /* s2d_node_test_case.mm */; };
-		43DF78D41F66694E00EC6747 /* GLKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6A7F0941F656FDB00E1CE26 /* GLKit.framework */; };
 		43DF78D81F667C3400EC6747 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43DF78D71F667C3400EC6747 /* QuartzCore.framework */; };
 		4D8F59B420A0B6BB003CAEDB /* lua-src in Resources */ = {isa = PBXBuildFile; fileRef = 4D8F59B220A0B6BB003CAEDB /* lua-src */; };
 		4D8F59B520A0B6BB003CAEDB /* lua-src in Resources */ = {isa = PBXBuildFile; fileRef = 4D8F59B220A0B6BB003CAEDB /* lua-src */; };
 		4DDD0B101F6E727E0021E4DB /* res in Resources */ = {isa = PBXBuildFile; fileRef = 4DDD0B0F1F6E727E0021E4DB /* res */; };
+		8442DB172EB5338800B70373 /* libEGL.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6EGL00125A1B8C000E1CE26 /* libEGL.xcframework */; };
+		8442DB182EB5338800B70373 /* libEGL.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B6EGL00125A1B8C000E1CE26 /* libEGL.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		8442DB1A2EB5338A00B70373 /* libGLESv2.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6GLES00125A1B8C000E1CE26 /* libGLESv2.xcframework */; };
+		8442DB1B2EB5338A00B70373 /* libGLESv2.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B6GLES00125A1B8C000E1CE26 /* libGLESv2.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B6A7F0781F656F3800E1CE26 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = B6A7F0771F656F3800E1CE26 /* main.m */; };
 		B6A7F07B1F656F3800E1CE26 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = B6A7F07A1F656F3800E1CE26 /* AppDelegate.mm */; };
 		B6A7F07E1F656F3800E1CE26 /* ViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = B6A7F07D1F656F3800E1CE26 /* ViewController.mm */; };
 		B6A7F0811F656F3800E1CE26 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B6A7F07F1F656F3800E1CE26 /* Main.storyboard */; };
 		B6A7F0831F656F3800E1CE26 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B6A7F0821F656F3800E1CE26 /* Assets.xcassets */; };
 		B6A7F0861F656F3800E1CE26 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = B6A7F0841F656F3800E1CE26 /* LaunchScreen.storyboard */; };
-		B6A7F0931F656FD700E1CE26 /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6A7F0921F656FD700E1CE26 /* OpenGLES.framework */; };
+		B6EGL00B25A1B8C200E1CE26 /* libEGL.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6EGL00125A1B8C000E1CE26 /* libEGL.xcframework */; };
+		B6GLES00B25A1B8C200E1CE26 /* libGLESv2.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6GLES00125A1B8C000E1CE26 /* libGLESv2.xcframework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		4337BC7A1F8521EE004CF11B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 4337BC751F8521EE004CF11B /* seal2d.xcodeproj */;
+			containerPortal = 4337BC751F8521EE004CF11B /* skyla.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = 4337BC391F852151004CF11B;
-			remoteInfo = seal2d;
+			remoteInfo = skyla;
 		};
 		4337BD031F861C48004CF11B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 4337BC751F8521EE004CF11B /* seal2d.xcodeproj */;
+			containerPortal = 4337BC751F8521EE004CF11B /* skyla.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = 4337BCA21F8524B7004CF11B;
-			remoteInfo = "seal2d-mac";
+			remoteInfo = "skyla-mac";
 		};
 		43CB969D1F76B3BC00E6CF36 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -53,17 +57,32 @@
 		};
 		4DBA57811FA0E829009DDEF7 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 4337BC751F8521EE004CF11B /* seal2d.xcodeproj */;
+			containerPortal = 4337BC751F8521EE004CF11B /* skyla.xcodeproj */;
 			proxyType = 1;
 			remoteGlobalIDString = 4337BC381F852151004CF11B;
-			remoteInfo = seal2d;
+			remoteInfo = skyla;
 		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8442DB192EB5338800B70373 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				8442DB1B2EB5338A00B70373 /* libGLESv2.xcframework in Embed Frameworks */,
+				8442DB182EB5338800B70373 /* libEGL.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		432456751F7762E400BD0C04 /* s2d_test_common.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = s2d_test_common.cpp; sourceTree = "<group>"; };
 		432456761F7762E400BD0C04 /* s2d_test_common.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = s2d_test_common.h; sourceTree = "<group>"; };
-		4337BC751F8521EE004CF11B /* seal2d.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = seal2d.xcodeproj; path = ../../../src/seal2d.xcodeproj; sourceTree = "<group>"; };
+		4337BC751F8521EE004CF11B /* skyla.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = skyla.xcodeproj; path = ../../../src/skyla.xcodeproj; sourceTree = "<group>"; };
 		4337BD071F861C5B004CF11B /* entry.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = entry.cpp; sourceTree = "<group>"; };
 		4337BD081F861C5B004CF11B /* entry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = entry.h; sourceTree = "<group>"; };
 		43CB96921F76B38700E6CF36 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Platforms/iPhoneOS.platform/Developer/Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
@@ -86,7 +105,8 @@
 		B6A7F0851F656F3800E1CE26 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		B6A7F0871F656F3800E1CE26 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B6A7F0921F656FD700E1CE26 /* OpenGLES.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGLES.framework; path = System/Library/Frameworks/OpenGLES.framework; sourceTree = SDKROOT; };
-		B6A7F0941F656FDB00E1CE26 /* GLKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GLKit.framework; path = System/Library/Frameworks/GLKit.framework; sourceTree = SDKROOT; };
+		B6EGL00125A1B8C000E1CE26 /* libEGL.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libEGL.xcframework; path = ../../../libs/angle/ios/libEGL.xcframework; sourceTree = "<group>"; };
+		B6GLES00125A1B8C000E1CE26 /* libGLESv2.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libGLESv2.xcframework; path = ../../../libs/angle/ios/libGLESv2.xcframework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,8 +114,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4337BC7C1F8521F9004CF11B /* libseal2d.a in Frameworks */,
+				4337BC7C1F8521F9004CF11B /* libskyla.a in Frameworks */,
 				432456721F775B8E00BD0C04 /* OpenGLES.framework in Frameworks */,
+				B6EGL00B25A1B8C200E1CE26 /* libEGL.xcframework in Frameworks */,
+				B6GLES00B25A1B8C200E1CE26 /* libGLESv2.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -103,10 +125,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				431057982084C312000ED7EE /* libseal2d.a in Frameworks */,
+				8442DB172EB5338800B70373 /* libEGL.xcframework in Frameworks */,
+				431057982084C312000ED7EE /* libskyla.a in Frameworks */,
+				8442DB1A2EB5338A00B70373 /* libGLESv2.xcframework in Frameworks */,
 				43DF78D81F667C3400EC6747 /* QuartzCore.framework in Frameworks */,
-				43DF78D41F66694E00EC6747 /* GLKit.framework in Frameworks */,
-				B6A7F0931F656FD700E1CE26 /* OpenGLES.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -116,8 +138,8 @@
 		4337BC761F8521EE004CF11B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				4337BC7B1F8521EE004CF11B /* libseal2d.a */,
-				4337BD041F861C48004CF11B /* libseal2d-mac.a */,
+				4337BC7B1F8521EE004CF11B /* libskyla.a */,
+				4337BD041F861C48004CF11B /* libskyla-mac.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -156,7 +178,7 @@
 			isa = PBXGroup;
 			children = (
 				4D8F59B220A0B6BB003CAEDB /* lua-src */,
-				4337BC751F8521EE004CF11B /* seal2d.xcodeproj */,
+				4337BC751F8521EE004CF11B /* skyla.xcodeproj */,
 				4DDD0B0F1F6E727E0021E4DB /* res */,
 				B6A7F0751F656F3800E1CE26 /* hello-world */,
 				43CB96991F76B3BC00E6CF36 /* hello-worldTests */,
@@ -205,8 +227,9 @@
 			children = (
 				43CB96921F76B38700E6CF36 /* XCTest.framework */,
 				43DF78D71F667C3400EC6747 /* QuartzCore.framework */,
-				B6A7F0941F656FDB00E1CE26 /* GLKit.framework */,
 				B6A7F0921F656FD700E1CE26 /* OpenGLES.framework */,
+				B6EGL00125A1B8C000E1CE26 /* libEGL.xcframework */,
+				B6GLES00125A1B8C000E1CE26 /* libGLESv2.xcframework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -239,6 +262,7 @@
 				B6A7F06F1F656F3800E1CE26 /* Sources */,
 				B6A7F0701F656F3800E1CE26 /* Frameworks */,
 				B6A7F0711F656F3800E1CE26 /* Resources */,
+				8442DB192EB5338800B70373 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -277,6 +301,7 @@
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				English,
 				en,
 				Base,
 			);
@@ -286,7 +311,7 @@
 			projectReferences = (
 				{
 					ProductGroup = 4337BC761F8521EE004CF11B /* Products */;
-					ProjectRef = 4337BC751F8521EE004CF11B /* seal2d.xcodeproj */;
+					ProjectRef = 4337BC751F8521EE004CF11B /* skyla.xcodeproj */;
 				},
 			);
 			projectRoot = "";
@@ -298,17 +323,17 @@
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
-		4337BC7B1F8521EE004CF11B /* libseal2d.a */ = {
+		4337BC7B1F8521EE004CF11B /* libskyla.a */ = {
 			isa = PBXReferenceProxy;
 			fileType = archive.ar;
-			path = libseal2d.a;
+			path = libskyla.a;
 			remoteRef = 4337BC7A1F8521EE004CF11B /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		4337BD041F861C48004CF11B /* libseal2d-mac.a */ = {
+		4337BD041F861C48004CF11B /* libskyla-mac.a */ = {
 			isa = PBXReferenceProxy;
 			fileType = archive.ar;
-			path = "libseal2d-mac.a";
+			path = "libskyla-mac.a";
 			remoteRef = 4337BD031F861C48004CF11B /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
@@ -370,7 +395,7 @@
 		};
 		4DBA57821FA0E829009DDEF7 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = seal2d;
+			name = skyla;
 			targetProxy = 4DBA57811FA0E829009DDEF7 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -401,7 +426,11 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				DEVELOPMENT_TEAM = GH4YBKBN58;
 				INFOPLIST_FILE = "hello-worldTests/Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.levelmax.hello-worldTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/hello-world.app/hello-world";
@@ -414,7 +443,11 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				DEVELOPMENT_TEAM = GH4YBKBN58;
 				INFOPLIST_FILE = "hello-worldTests/Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.levelmax.hello-worldTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/hello-world.app/hello-world";
@@ -533,16 +566,24 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = GH4YBKBN58;
 				ENABLE_BITCODE = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../../../libs/angle/ios",
+				);
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/src",
 					"$(SRCROOT)/../../../libs/cJSON",
 					"$(SRCROOT)/../../../libs/stb_image",
 					"$(SRCROOT)/../../../src",
 					"$(SRCROOT)/../../../lua-libs/lua-5.3.4",
+					"$(SRCROOT)/../../../libs/angle/ios/include",
 				);
 				INFOPLIST_FILE = "hello-world/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.3;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.levelmax.hello2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRIP_INSTALLED_PRODUCT = NO;
@@ -556,16 +597,24 @@
 				CLANG_WARN_STRICT_PROTOTYPES = NO;
 				DEVELOPMENT_TEAM = GH4YBKBN58;
 				ENABLE_BITCODE = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../../../libs/angle/ios",
+				);
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/src",
 					"$(SRCROOT)/../../../libs/cJSON",
 					"$(SRCROOT)/../../../libs/stb_image",
 					"$(SRCROOT)/../../../src",
 					"$(SRCROOT)/../../../lua-libs/lua-5.3.4",
+					"$(SRCROOT)/../../../libs/angle/ios/include",
 				);
 				INFOPLIST_FILE = "hello-world/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 10.3;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.levelmax.hello2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};

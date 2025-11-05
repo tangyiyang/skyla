@@ -16,6 +16,7 @@
 #include "game_objects/sprite.h"
 #include "platform/file_system.h"
 #include "renderer/render_state.h"
+#include "skyla_fps_calculator.h"
 
 #if (SKYLA_ENABLE_LUA == 1)
 #include "lua_binding/lua_context.h"
@@ -46,7 +47,7 @@ public:
         FIXED_HEIGHT = 1,
     };
 public:
-    context(app_protocol* protocol = nullptr) : _app(protocol) {}
+    context(app_protocol* protocol = nullptr);
 
 public:
     void init(int opengles_version, float window_width, float window_height);
@@ -59,7 +60,7 @@ public:
     void on_touch_begin(float x, float y);
     void on_touch_moved(float x, float y);
     void on_touch_ended(float x, float y);
-    void on_touch_cancl(float x, float y);
+    void on_touch_cancel(float x, float y);
 
     void set_logic_size(float width, float height);
     void set_content_scale_factor(float factor);
@@ -89,8 +90,13 @@ public:
         _marked_release_nodes.push_back(n);
     }
 
-private:
+    float get_fps() const;
+    float get_instant_fps() const;
+
     void update_resolution_settings(float window_width, float window_height);
+
+    void add_draw_call(uint32_t count = 1);
+private:
     void init_fundamental_components(const size& logic_size);
 
 public:
@@ -121,6 +127,12 @@ public:
     vec2                    _scale_factor;
     RESOLUTION_COMPAT_TYPE  _resolution_compat_type;
     float                   _content_scale_factor; // on retina screen, this may be 2 or 3.
+    FPSCalculator           *_fps_calculator;
+    uint32_t                _draw_call = 0;
+    uint64_t                _draw_time_ms = 0;
+    uint64_t                _update_time_ms = 0;
+    time_ms_counter         _draw_time_counter;
+    time_ms_counter         _update_time_counter;
 
     /* Object lifecycle management */
     std::vector<node*>      _marked_release_nodes;

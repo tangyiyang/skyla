@@ -38,7 +38,7 @@
 
 - (void)applicationWillResignActive:(UIApplication *)application {
     ViewController* ctrler = (ViewController*)self.window.rootViewController;
-    s2d::context* ctx = [ctrler game_context];
+    skyla::context* ctx = [ctrler game_context];
     ctx->pause();
 }
 
@@ -57,7 +57,7 @@
 - (void)applicationDidBecomeActive:(UIApplication *)application {
     // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
     ViewController* ctrler = (ViewController*)self.window.rootViewController;
-    s2d::context* ctx = [ctrler game_context];
+    skyla::context* ctx = [ctrler game_context];
     ctx->resume();
 }
 
@@ -65,7 +65,7 @@
 - (void)applicationWillTerminate:(UIApplication *)application {
     // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
     ViewController* ctrler = (ViewController*)self.window.rootViewController;
-    s2d::context* ctx = [ctrler game_context];
+    skyla::context* ctx = [ctrler game_context];
     ctx->shutdown();
 }
 

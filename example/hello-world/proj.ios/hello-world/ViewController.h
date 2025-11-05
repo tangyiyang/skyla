@@ -7,14 +7,14 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <GLKit/GLKit.h>
 
-#include "s2d.h"
-#include "entry.h"
+#include "skyla.h"
 
-@interface ViewController : GLKViewController
+@interface ViewController : UIViewController
 
-@property s2d::context* game_context;
+@property (nonatomic, assign) skyla::context* game_context;
+
+- (void)pauseRendering;
+- (void)resumeRendering;
 
 @end
-

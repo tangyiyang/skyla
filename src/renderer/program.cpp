@@ -110,7 +110,7 @@ GLuint program::load_shader(GLenum shader_type, const char* shader_data)
 
 static const char* vertex_attr_names[program::VERTEX_ATTR_COUNT] = {
     "pos",
-    "text_coord",
+    "tex_coord",
     "color",
 };
 

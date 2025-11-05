@@ -136,7 +136,7 @@ local function load_tests(self, test_layer)
                                 n_cell = #test_cases,
                                 cell_create_func = cell_create_func
                             }
-    list:set_anchor(0, 0.5)
+    list:set_anchor(0, 1)
     list:set_pos(0, visible_rect.height/2)
     self:add_child(list)
 end
