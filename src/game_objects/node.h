@@ -97,7 +97,9 @@ public:
 
     inline void set_pos(float x, float y)
     {
-        _pos = {x, y};
+        _pos.x = x;
+        _pos.y = y;
+        _dirty_flags |= DIRTY_TRANSFORM;
     }
 
     inline void set_scale(float scale)
@@ -109,17 +111,20 @@ public:
     {
         _scale.x = sx;
         _scale.y = sy;
+        _dirty_flags |= DIRTY_SCALE;
     }
 
     inline void set_anchor(float ax, float ay)
     {
         _anchor.x = ax;
         _anchor.y = ay;
+        _dirty_flags |= DIRTY_SRT;
     }
 
     inline void set_rotation(float rotation)
     {
         _rotation = rotation;
+        _dirty_flags |= DIRTY_ROTATION;
     }
 
     inline const size& get_size()
@@ -129,7 +134,9 @@ public:
 
     inline void set_size(float width, float height)
     {
-        _size = {width, height};
+        _size.width = width;
+        _size.height = height;
+        _dirty_flags |= DIRTY_SRT;
     }
 
     inline float get_rotation()
@@ -159,8 +166,10 @@ public:
 
     inline void set_zorder(uint32_t z)
     {
-        _z_order = z;
-        _dirty_flags |= DIRTY_Z;
+        if (_z_order != z) {
+            _z_order = z;
+            _dirty_flags |= DIRTY_Z;
+        }
     }
 
     inline void set_touch_callback(touch_callback_t callback)

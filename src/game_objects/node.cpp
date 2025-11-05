@@ -30,8 +30,12 @@ void node::init()
 
 bool node::update(float dt)
 {
-    this->sort();
-    this->update_srt();
+    if (_dirty_flags & DIRTY_SRT) {
+        this->sort();
+        this->update_srt();
+        _dirty_flags &= ~DIRTY_SRT;
+    }
+
     if (_update_callback) {
         _update_callback(this, dt);
     }
@@ -40,7 +44,7 @@ bool node::update(float dt)
         if ((*it)->update(dt)) {
             (*it)->on_detach();
             delete *it;
-            _children.erase(it);
+            it = _children.erase(it);
         } else {
             ++it;
         }
